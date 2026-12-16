@@ -1,0 +1,166 @@
+[
+  {
+    "name": "Programs",
+    "children": [
+      {
+        "name": "Accessories",
+        "children": [
+          {
+            "name": "Accessibility",
+            "children": [
+              {
+                "name": "Magnifier",
+                "path": "Z:/opt/xpclassic/magnify.exe"
+              },
+              {
+                "name": "Narrator",
+                "path": "Z:/opt/xpclassic/narrator.exe"
+              },
+              {
+                "name": "On-Screen Keyboard",
+                "path": "Z:/opt/xpclassic/osk.exe"
+              }
+            ]
+          },
+          {
+            "name": "Games",
+            "children": [
+              {
+                "name": "FreeCell",
+                "path": "Z:/opt/xpclassic/freecell.exe"
+              },
+              {
+                "name": "Hearts",
+                "path": "Z:/opt/xpclassic/mshearts.exe"
+              },
+              {
+                "name": "Minesweeper",
+                "path": "Z:/opt/xpclassic/winmine.exe"
+              },
+              {
+                "name": "Pinball",
+                "path": "Z:/opt/xpclassic/pinball.exe"
+              },
+              {
+                "name": "Solitaire",
+                "path": "Z:/opt/xpclassic/sol.exe"
+              },
+              {
+                "name": "Spider Solitaire",
+                "path": "Z:/opt/xpclassic/spider.exe"
+              }
+            ]
+          },
+          {
+            "name": "Calculator",
+            "path": "Z:/opt/xpclassic/calc.exe"
+          },
+          {
+            "name": "Character Map",
+            "path": "Z:/opt/xpclassic/charmap.exe"
+          },
+          {
+            "name": "Clipboard Viewer",
+            "path": "Z:/opt/xpclassic/clipbrd.exe"
+          },
+          {
+            "name": "Notepad",
+            "path": "Z:/opt/xpclassic/notepad.exe"
+          },
+          {
+            "name": "Paint",
+            "path": "Z:/opt/xpclassic/mspaint.exe"
+          },
+          {
+            "name": "Tour Windows XP",
+            "path": "Z:/opt/xptour/tour.exe"
+          },
+          {
+            "name": "WordPad",
+            "path": "Z:/opt/xpclassic/wordpad.exe"
+          }
+        ]
+      },
+      {
+        "name": "Internet Explorer",
+        "path": "C:/windows/system32/iexplore.exe",
+        "iconLocation": "Z:/opt/xpicons/ie.ico"
+      },
+      {
+        "name": "7-Zip",
+        "path": "Z:/opt/apps/7-Zip/7zFM.exe"
+      }
+    ]
+  },
+  {
+    "name": "System Tools",
+    "children": [
+      {
+        "name": "GPUInfo",
+        "path": "Z:/opt/apps/GPUInfo.exe"
+      },
+      {
+        "name": "Test Direct3D",
+        "path": "Z:/opt/apps/TestD3D.exe"
+      },
+      {
+        "name": "Computer",
+        "path": "Z:/opt/explorerpp/Explorer++.exe",
+        "iconLocation": "Z:/opt/explorerpp/Explorer++.exe"
+      },
+      {
+        "name": "Windows Explorer",
+        "path": "Z:/opt/xpexplorer/xp-explorer.exe",
+        "cmdArgs": "C:",
+        "iconLocation": "Z:/opt/xpexplorer/xp-explorer.exe"
+      },
+      {
+        "name": "Wine Explorer (fallback)",
+        "path": "C:/windows/explorer.exe"
+      },
+      {
+        "name": "Task Manager",
+        "path": "C:/windows/system32/taskmgr.exe",
+        "iconLocation": "Z:/opt/xpicons/taskmgr.ico"
+      },
+      {
+        "name": "Registry Editor",
+        "path": "C:/windows/regedit.exe",
+        "iconLocation": "Z:/opt/xpicons/regedit.ico"
+      },
+      {
+        "name": "Command Prompt",
+        "path": "C:/windows/system32/cmd.exe",
+        "iconLocation": "Z:/opt/xpicons/cmd.ico"
+      },
+      {
+        "name": "Wine Configuration",
+        "path": "C:/windows/system32/winecfg.exe"
+      },
+      {
+        "name": "Installers",
+        "children": [
+          {
+            "name": "Wine Mono (.NET Framework)",
+            "path": "C:/windows/system32/control.exe",
+            "cmdArgs": "appwiz.cpl install_mono",
+            "iconLocation": "shell32.dll",
+            "iconIndex": -25
+          },
+          {
+            "name": "Wine Gecko (For HTML Pages)",
+            "path": "C:/windows/system32/control.exe",
+            "cmdArgs": "appwiz.cpl install_gecko",
+            "iconLocation": "shell32.dll",
+            "iconIndex": -25
+          },
+          {
+            "name": "Steam (Legacy)",
+            "path": "Z:/opt/apps/winaddons.exe",
+            "cmdArgs": "-n \"Steam (Legacy)\" -d \"Steam\" -e \"steam.exe\""
+          }
+        ]
+      }
+    ]
+  }
+]
