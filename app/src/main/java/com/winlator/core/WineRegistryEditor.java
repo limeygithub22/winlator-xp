@@ -65,16 +65,24 @@ public class WineRegistryEditor implements Closeable {
         }
     }
 
+    // Wine rejects registry files that do not start with this header, and treats a
+    // registry without "#arch=win64" as a 32-bit prefix. Start from a valid header
+    // whenever the target file is missing, empty, damaged, or 32-bit.
+    private static final String REGISTRY_HEADER = "WINE REGISTRY Version 2\n;; All keys relative to REGISTRY\n\n#arch=win64\n";
+
     public WineRegistryEditor(File file) {
         this.file = file;
         cloneFile = FileUtils.createTempFile(file.getParentFile(), FileUtils.getBasename(file.getPath()));
         if (!file.isFile()) {
-            try {
-                cloneFile.createNewFile();
-            }
-            catch (IOException e) {}
+            FileUtils.writeString(cloneFile, REGISTRY_HEADER);
         }
-        else FileUtils.copy(file, cloneFile);
+        else {
+            FileUtils.copy(file, cloneFile);
+            String content = FileUtils.readString(cloneFile);
+            if (content == null || !content.startsWith("WINE REGISTRY Version 2") || !content.contains("#arch=win64")) {
+                FileUtils.writeString(cloneFile, REGISTRY_HEADER);
+            }
+        }
     }
 
     private static String escape(String str) {

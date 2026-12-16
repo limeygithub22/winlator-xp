@@ -312,11 +312,27 @@ public abstract class WineUtils {
         }
     }
 
+    // A damaged or 32-bit registry file makes wineserver treat the prefix as win32
+    // (and print "is not a valid registry file"). Remove such files so wineboot
+    // recreates them as a clean 64-bit registry while keeping drive_c intact.
+    private static void removeInvalidRegistryFile(File regFile) {
+        if (!regFile.isFile()) return;
+        String content = FileUtils.readString(regFile);
+        if (content == null || !content.startsWith("WINE REGISTRY Version 2") || !content.contains("#arch=win64")) {
+            regFile.delete();
+        }
+    }
+
     public static void updateWineprefix(Context context, final Callback<Integer> terminationCallback) {
         RootFS rootFS = RootFS.find(context);
         final File rootDir = rootFS.getRootDir();
         File tmpDir = rootFS.getTmpDir();
         if (!tmpDir.isDirectory()) tmpDir.mkdir();
+
+        File prefixDir = new File(rootDir, RootFS.WINEPREFIX);
+        removeInvalidRegistryFile(new File(prefixDir, "system.reg"));
+        removeInvalidRegistryFile(new File(prefixDir, "user.reg"));
+        removeInvalidRegistryFile(new File(prefixDir, "userdef.reg"));
 
         FileUtils.writeString(new File(rootDir, RootFS.WINEPREFIX+"/.update-timestamp"), "0\n");
 
