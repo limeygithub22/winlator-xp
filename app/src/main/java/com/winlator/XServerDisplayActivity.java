@@ -470,6 +470,12 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             containerDataChanged = true;
         }
 
+        // Always (re)apply the XP explorer registry overrides: the prefix may have
+        // been recreated by wineboot -u (updateWineprefix) without them, even when
+        // the version checks above pass.
+        WineUtils.applyXPExplorerOverrides(container);
+        containerDataChanged = true;
+
         if (verifyUserRegistry()) containerDataChanged = true;
         if (extractDXWrapperFiles()) containerDataChanged = true;
 
@@ -571,6 +577,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         envVars.put("WINEARCH", "win64");
         envVars.put("WINE_DO_NOT_CREATE_DXGI_DEVICE_MANAGER", "1");
         envVars.put("WIN4WINE_EXTERNAL_SHELL", "1");
+        envVars.put("WIN4WINE_FOLDER_SHELL", "Z:\\opt\\xpexplorer\\xp-explorer.exe");
+        envVars.put("WINEDLLOVERRIDES", "explorer=b;mshtml=;uxtheme=b;winemenubuilder.exe=d");
 
         boolean enableWineDebug = preferences.getBoolean("enable_wine_debug", false);
         String wineDebugChannels = preferences.getString("wine_debug_channels", SettingsFragment.DEFAULT_WINE_DEBUG_CHANNELS);
