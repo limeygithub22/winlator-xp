@@ -235,6 +235,15 @@ public abstract class WineUtils {
 
         // 64-bit shells read the machine hive, so register the classes there too.
         try (WineRegistryEditor registryEditor = new WineRegistryEditor(systemRegFile)) {
+            // Also register the exe association in HKLM: the native XP shell reads
+            // the machine hive, so a user-hive-only entry can be missed.
+            for (String ext : new String[]{".exe", ".com"})
+                registryEditor.setStringValue("Software\\Classes\\" + ext, null, "exefile");
+            registryEditor.setStringValue("Software\\Classes\\exefile", null, "Application");
+            registryEditor.setStringValue("Software\\Classes\\exefile\\DefaultIcon", null, "%1");
+            registryEditor.setStringValue("Software\\Classes\\exefile\\shell\\open\\command", null, "\"%1\" %*");
+            registryEditor.setStringValue("Software\\Classes\\exefile\\shell\\runas\\command", null, "\"%1\" %*");
+
             for (String[] cls : XP_EXPLORER_CLASSES) {
                 writeXPExplorerClass(registryEditor, "Software\\Classes\\CLSID\\" + cls[0], cls[1]);
                 writeXPExplorerClass(registryEditor, "Software\\Classes\\Wow6432Node\\CLSID\\" + cls[0], cls[1]);
