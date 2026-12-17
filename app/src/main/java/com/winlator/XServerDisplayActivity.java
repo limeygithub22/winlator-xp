@@ -1081,17 +1081,16 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                 execArgs = filename.substring(spaceIndex+1)+execArgs;
                 filename = filename.substring(0, spaceIndex);
             }
-            cmdArgs = "\""+StringUtils.escapeDOSPath(execDir)+"\\"+filename+"\""+execArgs;
+            cmdArgs = "/dir "+StringUtils.escapeDOSPath(execDir)+" \""+filename+"\""+execArgs;
         }
 
-        if (cmdArgs.isEmpty()) cmdArgs = "\"C:\\windows\\wfm.exe\"";
+        if (cmdArgs.isEmpty()) cmdArgs = "/dir C:\\windows \"wfm.exe\"";
 
         if (overrideEnvVars != null && overrideEnvVars.has("EXTRA_EXEC_ARGS")) {
             cmdArgs += " "+overrideEnvVars.get("EXTRA_EXEC_ARGS");
             overrideEnvVars.remove("EXTRA_EXEC_ARGS");
         }
-        if (cmdArgs.isEmpty()) cmdArgs = "\"C:\\windows\\wfm.exe\"";
-        return cmdArgs.trim();
+        return "C:\\windows\\winhandler.exe "+cmdArgs.trim();
     }
 
     public XServer getXServer() {
