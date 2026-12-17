@@ -461,7 +461,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         boolean containerDataChanged = false;
 
         boolean wineprefixWasUpdated = WineUtils.isWineprefixWasUpdated(container);
-        if (!container.getExtra("appVersion").equals(appVersion) || !container.getExtra("rfsVersion").equals(rfsVersion) || wineprefixWasUpdated) {
+        boolean systemFilesMissing = !(new File(rootFS.getRootDir(), "/opt/xpexplorer/xp-explorer.exe").isFile())
+            || !(new File(rootFS.getRootDir(), RootFS.WINEPREFIX+"/drive_c/windows/winhandler.exe").isFile());
+        if (!container.getExtra("appVersion").equals(appVersion) || !container.getExtra("rfsVersion").equals(rfsVersion) || wineprefixWasUpdated || systemFilesMissing) {
             applyGeneralPatches(container);
             container.putExtra("appVersion", appVersion);
             container.putExtra("rfsVersion", rfsVersion);

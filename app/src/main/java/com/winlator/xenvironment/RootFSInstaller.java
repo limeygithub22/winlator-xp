@@ -26,8 +26,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
 
 public abstract class RootFSInstaller {
-    public static final byte LATEST_VERSION = 71; // TODO increment it on rootfs update
-    public static final byte UPDATE_WINEPREFIX_VERSION = 70; // set it if main wine version change
+    public static final byte LATEST_VERSION = 72; // TODO increment it on rootfs update
+    public static final byte UPDATE_WINEPREFIX_VERSION = 71; // set it if main wine version change
     public static final String FILENAME = "rootfs.tzst";
 
     private static void resetContainerRFSVersions(Context context) {
