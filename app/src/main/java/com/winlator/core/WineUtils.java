@@ -318,7 +318,10 @@ public abstract class WineUtils {
     private static void removeInvalidRegistryFile(File regFile) {
         if (!regFile.isFile()) return;
         String content = FileUtils.readString(regFile);
-        if (content == null || !content.startsWith("WINE REGISTRY Version 2") || !content.contains("#arch=win64")) {
+        boolean validSystemServices = !regFile.getName().equals("system.reg")
+            || (content != null && content.contains("\\Services\\RpcSs]"));
+        if (content == null || !content.startsWith("WINE REGISTRY Version 2") || !content.contains("#arch=win64")
+            || !validSystemServices) {
             regFile.delete();
         }
     }

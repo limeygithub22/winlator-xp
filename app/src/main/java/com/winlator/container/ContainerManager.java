@@ -67,8 +67,23 @@ public class ContainerManager {
     public void activateContainer(Container container) {
         container.setRootDir(new File(homeDir, RootFS.USER+"-"+container.id));
         File file = new File(homeDir, RootFS.USER);
-        file.delete();
+        // Rootfs extraction can create home/xuser as a real directory. Replace it
+        // (not just delete the link) so the active prefix always resolves to the
+        // container directory.
+        boolean wasRealDirectory = file.exists() && !FileUtils.isSymlink(file);
+        FileUtils.delete(file);
         FileUtils.symlink(RootFS.USER+"-"+container.id, file.getPath());
+
+        // The rootfs has home/xuser/tmp -> ../../tmp for the wineserver socket dir.
+        // Keep the same link inside the real container directory.
+        File tmpLink = new File(container.getRootDir(), "tmp");
+        if (tmpLink.exists() && !FileUtils.isSymlink(tmpLink)) FileUtils.delete(tmpLink);
+        FileUtils.symlink("../../tmp", tmpLink.getPath());
+
+        if (wasRealDirectory) {
+            container.putExtra("wineprefixNeedsUpdate", "t");
+            container.saveData();
+        }
     }
 
     public void createContainerAsync(final JSONObject data, Callback<Container> callback) {
