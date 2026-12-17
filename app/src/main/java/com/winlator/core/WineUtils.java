@@ -187,6 +187,16 @@ public abstract class WineUtils {
         final String dllOverridesKey = "Software\\Wine\\AppDefaults\\xp-explorer.exe\\DllOverrides";
 
         try (WineRegistryEditor registryEditor = new WineRegistryEditor(userRegFile)) {
+            // Wine only registers the .exe/.com -> exefile mapping through mshtml.inf,
+            // which is disabled here (mshtml=). Register it ourselves so exe files keep
+            // their own icons and can be launched by the shell ("%1" %*).
+            for (String ext : new String[]{".exe", ".com"})
+                registryEditor.setStringValue("Software\\Classes\\" + ext, null, "exefile");
+            registryEditor.setStringValue("Software\\Classes\\exefile", null, "Application");
+            registryEditor.setStringValue("Software\\Classes\\exefile\\DefaultIcon", null, "%1");
+            registryEditor.setStringValue("Software\\Classes\\exefile\\shell\\open\\command", null, "\"%1\" %*");
+            registryEditor.setStringValue("Software\\Classes\\exefile\\shell\\runas\\command", null, "\"%1\" %*");
+
             for (String name : XP_EXPLORER_DLLS) registryEditor.setStringValue(dllOverridesKey, name, "native,builtin");
 
             for (String[] cls : XP_EXPLORER_CLASSES)
